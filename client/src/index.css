@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@theme {
+  --color-blue: #1556C9; --color-cyan: #08BFEA; --color-ink: #070B12; --color-surface: #101827; --color-paper: #F8FAFC;
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+body { @apply bg-paper font-sans text-surface antialiased; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+@utility wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+@utility btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; padding: .75rem 1.25rem; font-weight: 600; font-size: .9rem; transition: background-color .2s, border-color .2s, color .2s; }
+@utility btn-primary { background: var(--color-blue); color: white; &:hover { background: #104399; } }
+@utility btn-cyan { background: var(--color-cyan); color: var(--color-ink); &:hover { background: #3fd0f3; } }
+@utility btn-ghost { border: 1px solid #475569; color: inherit; &:hover { border-color: var(--color-cyan); } }
+@utility field { width: 100%; border-radius: .5rem; border: 1px solid #cbd5e1; background: white; color: var(--color-ink); padding: .7rem .85rem; }
+@utility grid-board { background-image: linear-gradient(#ffffff0a 1px, transparent 1px), linear-gradient(90deg, #ffffff0a 1px, transparent 1px); background-size: 32px 32px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+.bills { display: none; }
+@media print {
+  #root { display: none; }
+  .bills { display: block; background: white; color: black; font-size: 12px; }
+  .bill { break-after: page; }
+  .bill:last-child { break-after: auto; }
+}
