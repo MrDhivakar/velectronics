@@ -1,4 +1,4 @@
-# V-ELECTRO
+# V Electronics
 BUILD • CONNECT • INNOVATE. Electronics components store.
 
 ## First-time setup (Node 20.19+ or 22.12+)
@@ -26,4 +26,4 @@ Run seed and create-admin once from your own computer against the same database.
 3. Prices are charged as entered, plus SHIPPING_FEE. No separate tax is added.
 
 ## Not built yet
-Email alerts for new enquiries (check /admin/enquiries), .xlsx upload (save as CSV), newsletter, GST invoices, automatic refunds, image upload (use an https image link).
+Email alerts for new enquiries (check /admin/enquiries), .xlsx upload (save as CSV), newsletter, GST invoices, automatic refunds.

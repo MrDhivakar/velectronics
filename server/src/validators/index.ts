@@ -7,7 +7,7 @@ export const productInput = z.object({
   sku: text(40).regex(/^[A-Za-z0-9_-]+$/, 'SKU: letters, numbers, - and _ only'),
   category: text(60),
   description: z.string().trim().max(3000).default(''),
-  image: z.string().trim().max(500).refine((v) => v === '' || v.startsWith('https://') || v.startsWith('/images/'), 'Image must be an https:// link').default(''),
+  image: z.string().trim().max(500).refine((v) => v === '' || v.startsWith('https://') || v.startsWith('/images/') || /^\/api\/images\/[a-f0-9]{24}$/.test(v), 'Upload a photo or use an https:// link').default(''),
   price: z.number().min(0).max(10_000_000),
   quantity: z.number().int().min(0).max(10_000_000),
   lowStockAt: z.number().int().min(0).max(100_000).default(5),

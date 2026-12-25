@@ -1,4 +1,4 @@
-import { Router } from 'express'
+import express, { Router } from 'express'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { rateLimit } from 'express-rate-limit'
@@ -7,6 +7,7 @@ import * as pub from '../controllers/public.js'
 import * as adm from '../controllers/admin.js'
 import { checkout, listOrders, trackOrder, updateOrder } from '../controllers/checkout.js'
 import * as enq from '../controllers/enquiries.js'
+import { getImage, uploadImage } from '../controllers/images.js'
 import { COOKIE, requireAdmin } from '../middleware/auth.js'
 import { Admin } from '../models/Admin.js'
 import { HttpError } from '../utils/http.js'
@@ -22,6 +23,7 @@ export function apiRoutes(env: Env) {
   r.get('/products/:slug', pub.getProduct)
   r.get('/categories', pub.getCategories)
   r.get('/brands', pub.getBrands)
+  r.get('/images/:id', getImage)
 
   const enquiryLimiter = rateLimit({ windowMs: 60 * 60_000, limit: 5, skipFailedRequests: true, message: { error: 'Too many requests from your network. Please try again in an hour.' } })
   r.post('/enquiries', enquiryLimiter, enq.createEnquiry)
@@ -50,6 +52,7 @@ export function apiRoutes(env: Env) {
   })
 
   r.use('/admin', guard)
+  r.post('/admin/images', express.raw({ type: 'image/jpeg', limit: '1mb' }), uploadImage)
   r.get('/admin/products', adm.adminList)
   r.post('/admin/products', adm.adminCreate)
   r.get('/admin/products/:id', adm.adminGet)
