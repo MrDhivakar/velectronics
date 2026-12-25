@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect } from 'react'
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from 'react-router'
 import Logo from '../../components/Logo'
 import { LoadingState } from '../../components/States'
@@ -6,32 +6,10 @@ import { api, useApi } from '../../lib/api'
 import { usePageMeta } from '../../lib/usePageMeta'
 import ProductList from './ProductList'
 import ProductForm from './ProductForm'
+import NotFound from '../NotFound'
 import Manage from './Manage'
 import Orders from './Orders'
 import Enquiries from './Enquiries'
-
-function Login({ onDone }: { onDone: () => void }) {
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); setBusy(true); setError('')
-    try { await api('/auth/login', 'POST', Object.fromEntries(new FormData(e.currentTarget))); onDone() }
-    catch (err) { setError((err as Error).message) }
-    finally { setBusy(false) }
-  }
-  return (
-    <div className="grid min-h-screen place-items-center bg-ink p-4">
-      <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border border-slate-700 bg-surface p-6 text-white">
-        <Logo />
-        <h1 className="text-xl font-bold">Owner sign in</h1>
-        <label className="block text-sm">Email<input name="email" type="email" required autoComplete="username" className="field mt-1" /></label>
-        <label className="block text-sm">Password<input name="password" type="password" required autoComplete="current-password" className="field mt-1" /></label>
-        <p role="alert" className="text-sm text-amber-400">{error}</p>
-        <button disabled={busy} className="btn btn-primary w-full">{busy ? 'Signing in…' : 'Sign in'}</button>
-      </form>
-    </div>
-  )
-}
 
 function Edit() {
   const { id } = useParams()
@@ -45,11 +23,11 @@ export default function Admin() {
     document.head.append(tag)
     return () => tag.remove()
   }, [])
-  const me = useApi<{ email: string }>('/auth/me')
+  const me = useApi<{ role: string }>('/account/me')
   const go = useNavigate()
   if (me.loading) return <LoadingState />
-  if (!me.data) return <Login onDone={me.reload} />
-  const logout = async () => { await api('/auth/logout', 'POST').catch(() => {}); me.reload(); go('/admin') }
+  if (me.data?.role !== 'admin') return <NotFound />
+  const logout = async () => { await api('/account/logout', 'POST').catch(() => {}); go('/') }
   return (
     <div className="min-h-screen">
       <header className="bg-ink text-white">

@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
+import GoogleButton from '../components/GoogleButton'
+import Profile, { type Saved } from '../components/Profile'
 import Bills, { type Order } from '../components/Bill'
 import { LoadingState } from '../components/States'
 import { api, useApi } from '../lib/api'
 
-interface Me { name: string; email: string; phone: string; orders: Order[]; complaints: { _id: string; ref: string; message: string; reply: string; status: string }[] }
+interface Me { name: string; email: string; phone: string; role: string; address?: Saved; hasPassword: boolean; orders: Order[]; complaints: { _id: string; ref: string; message: string; reply: string; status: string }[] }
 export default function Account() {
   const me = useApi<Me>('/account/me')
   const [isNew, setNew] = useState(false)
@@ -26,6 +28,7 @@ export default function Account() {
       {input('email', 'Email', 'email')}{input('password', 'Password', 'password')}
       <p role="alert" className="text-sm text-red-700">{msg}</p>
       <button className="btn btn-primary w-full">{isNew ? 'Create account' : 'Sign in'}</button>
+      <GoogleButton onDone={() => params.get('next') === 'cart' ? go('/cart') : me.reload()} onError={setMsg} />
       <button type="button" className="w-full text-sm font-semibold text-blue" onClick={() => { setNew(!isNew); setMsg('') }}>{isNew ? 'I already have an account' : 'New customer? Register'}</button>
     </form>
   )
@@ -36,6 +39,8 @@ export default function Account() {
       <p className="text-sm">{u.email} · {u.phone}</p>
       <button className="text-sm font-semibold text-red-700" onClick={async () => { await api('/account/logout', 'POST'); me.reload() }}>Sign out</button>
       <p role="status" className="text-sm font-medium">{msg}</p>
+      {u.role === 'admin' && <Link to="/admin" className="btn btn-primary">Open admin panel</Link>}
+      <Profile me={u} done={(m) => { setMsg(m); if (m === 'Saved.') me.reload() }} />
       <h2 className="text-lg font-bold">My orders</h2>
       {!u.orders.length && <p className="text-sm">No orders yet.</p>}
       {u.orders.map((o) => (

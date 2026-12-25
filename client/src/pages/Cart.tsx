@@ -22,7 +22,7 @@ export default function Cart() {
   usePageMeta('Cart and checkout')
   const cart = useCart()
   const config = useApi<{ enabled: boolean; testMode: boolean; shippingFee: number }>('/checkout/config')
-  const me = useApi<{ email: string }>('/account/me')
+  const me = useApi<{ name: string; email: string; phone?: string; address?: Record<string, string> }>('/account/me')
   const [products, setProducts] = useState<Record<string, Product | null>>({})
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -52,7 +52,7 @@ export default function Cart() {
   )
   if (!cart.lines.length) return <div className="wrap py-20 text-center"><h1 className="text-2xl font-bold">Your cart is empty</h1><Link to="/products" className="btn btn-primary mt-6">Explore products</Link></div>
   if (loadFailed) return <div role="alert" className="wrap py-20 text-center"><p>Your cart could not be loaded. Please reload the page.</p></div>
-  if (cart.lines.some((l) => products[l.slug] === undefined) || config.loading) return <LoadingState />
+  if (cart.lines.some((l) => products[l.slug] === undefined) || config.loading || me.loading) return <LoadingState />
 
   const unavailable = cart.lines.filter((l) => !products[l.slug] || products[l.slug]!.stock === 'out')
   const subtotal = cart.lines.reduce((n, l) => n + (products[l.slug]?.price ?? 0) * l.quantity, 0)
@@ -79,7 +79,7 @@ export default function Cart() {
     } catch (err) { setError((err as Error).message); setBusy(false) }
   }
   const field = (name: string, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
-    <label className="block text-sm font-medium">{label}<input name={name} required className="field mt-1" {...props} /></label>
+    <label className="block text-sm font-medium">{label}<input name={name} defaultValue={({ ...me.data?.address, name: me.data?.name, email: me.data?.email, phone: me.data?.phone } as Record<string, string | undefined>)[name]} required className="field mt-1" {...props} /></label>
   )
   return (
     <div className="wrap grid gap-8 py-10 lg:grid-cols-[1.2fr_1fr]">
