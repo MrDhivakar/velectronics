@@ -11,6 +11,7 @@ const schema = new Schema({
   amountPaise: { type: Number, required: true },
   stockIssue: { type: Boolean, default: false },
   testMode: Boolean,
+  userId: { type: Schema.Types.ObjectId, index: true },
   courier: String,
   trackingId: String,
   shippedAt: Date,

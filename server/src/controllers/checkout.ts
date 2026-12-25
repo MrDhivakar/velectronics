@@ -33,7 +33,7 @@ export const checkout = (env: Env) => ({
     if (amountPaise < 100) throw new HttpError(400, 'The minimum order is 1 rupee.')
     const ref = `VO-${randomBytes(4).toString('hex').toUpperCase()}`
     const razorpayOrderId = await createRazorpayOrder(rzp, amountPaise, ref)
-    await Order.create({ ref, razorpayOrderId, customer, items: lines, subtotal: subtotalPaise / 100, shipping: env.shippingFee, amountPaise, testMode: rzp.test })
+    await Order.create({ userId: res.locals.user._id, ref, razorpayOrderId, customer, items: lines, subtotal: subtotalPaise / 100, shipping: env.shippingFee, amountPaise, testMode: rzp.test })
     res.status(201).json({ ref, razorpayOrderId, amountPaise, keyId: rzp.keyId })
   },
 

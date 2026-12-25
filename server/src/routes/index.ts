@@ -8,6 +8,7 @@ import * as adm from '../controllers/admin.js'
 import { checkout, listOrders, trackOrder, updateOrder } from '../controllers/checkout.js'
 import * as enq from '../controllers/enquiries.js'
 import { getImage, uploadImage } from '../controllers/images.js'
+import { accountRoutes } from '../controllers/account.js'
 import { COOKIE, requireAdmin } from '../middleware/auth.js'
 import { Admin } from '../models/Admin.js'
 import { HttpError } from '../utils/http.js'
@@ -18,6 +19,9 @@ export function apiRoutes(env: Env) {
   const guard = requireAdmin(env.jwtSecret)
   const cookie = { httpOnly: true, sameSite: 'strict', secure: env.production, path: '/api' } as const
 
+  r.use(rateLimit({ windowMs: 15 * 60_000, limit: 600, message: { error: 'Too many requests. Please slow down.' } }))
+  const account = accountRoutes(env, guard)
+  r.use(account.router)
   r.get('/health', (_req, res) => { res.json({ status: 'ok' }) })
   r.get('/products', pub.getProducts)
   r.get('/products/:slug', pub.getProduct)
@@ -31,7 +35,7 @@ export function apiRoutes(env: Env) {
   const pay = checkout(env)
   const payLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 30, message: { error: 'Too many attempts. Please wait a few minutes.' } })
   r.get('/checkout/config', pay.config)
-  r.post('/checkout', payLimiter, pay.create)
+  r.post('/checkout', payLimiter, account.user, pay.create)
   r.post('/checkout/verify', pay.verify)
 
   const trackLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 20, message: { error: 'Too many attempts. Please wait a few minutes.' } })
@@ -57,7 +61,7 @@ export function apiRoutes(env: Env) {
   r.post('/admin/products', adm.adminCreate)
   r.get('/admin/products/:id', adm.adminGet)
   r.put('/admin/products/:id', adm.adminUpdate)
-  r.delete('/admin/products/:id', adm.adminDelete)
+  r.delete('/admin/products/:id', account.owner, adm.adminDelete)
 
   r.get('/admin/enquiries', enq.listEnquiries)
   r.patch('/admin/enquiries/:id', enq.updateEnquiry)
