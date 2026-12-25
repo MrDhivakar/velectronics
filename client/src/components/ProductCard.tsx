@@ -11,14 +11,14 @@ export default function ProductCard({ product: p }: { product: Product }) {
   const [label, tone] = stock[p.stock]
   const click = () => { add(p.slug); setDone(true); setTimeout(() => setDone(false), 1200) }
   return (
-    <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-blue hover:shadow-lg">
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-blue hover:shadow-lg">
       <Link to={`/product/${p.slug}`} className="relative block">
-        <img src={imageFor(p)} alt={p.name} width={400} height={300} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+        <img src={imageFor(p)} alt={p.name} width={400} height={300} loading="lazy" className="aspect-[4/3] w-full object-contain" />
         {p.isSample && <span className="absolute top-2 left-2 rounded bg-ink px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">SAMPLE</span>}
       </Link>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <p className="text-xs text-slate-600">{p.manufacturer}</p>
-        <h3 className="mt-1 text-sm font-semibold leading-snug sm:text-base"><Link to={`/product/${p.slug}`} className="hover:text-blue">{p.name}</Link></h3>
+        <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug sm:text-base"><Link to={`/product/${p.slug}`} className="hover:text-blue">{p.name}</Link></h3>
         <dl className="mt-2 space-y-0.5 font-mono text-[11px] break-all text-slate-600">
           <div><dt className="inline">MPN </dt><dd className="inline">{p.mpn}</dd></div>
           <div><dt className="inline">SKU </dt><dd className="inline">{p.sku}</dd></div>

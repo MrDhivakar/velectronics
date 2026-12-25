@@ -2,10 +2,10 @@ import { business } from './business'
 export interface Page { title: string; summary: string; sections: [string, string][] }
 const contact = `Contact ${business.name} at +91 ${business.phone} or ${business.email}.`
 export const pages: Record<string, Page> = {
-  about: { title: 'About V-ELECTRO', summary: 'Build • Connect • Innovate', sections: [
+  about: { title: 'About V Electronics', summary: 'Build • Connect • Innovate', sections: [
     ['What we sell', 'Semiconductor ICs, microcontrollers, sensors, development boards and electronic components.'],
     ['How you can buy', 'Retail orders online, and quotations for wholesale, bulk and Bill of Materials requirements.'],
-    ['Who we are', `V-ELECTRO is the online store of ${business.name}, ${business.address}.`],
+    ['Who we are', `V Electronics is the online store of ${business.name}, ${business.address}.`],
   ] },
   contact: { title: 'Contact us', summary: 'Questions about parts, orders or quotations.', sections: [] },
   terms: { title: 'Terms and conditions', summary: `These terms apply to orders placed with ${business.name} through this website.`, sections: [

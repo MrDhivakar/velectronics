@@ -65,7 +65,7 @@ export default function Cart() {
       const order = await api<{ ref: string; razorpayOrderId: string; amountPaise: number; keyId: string }>('/checkout', 'POST', { customer, items: cart.lines })
       new window.Razorpay!({
         key: order.keyId, order_id: order.razorpayOrderId, amount: order.amountPaise, currency: 'INR',
-        name: 'V-ELECTRO', description: `Order ${order.ref}`, image: `${location.origin}/icon-192.png`,
+        name: 'V Electronics', description: `Order ${order.ref}`, image: `${location.origin}/icon-192.png`,
         prefill: { name: customer.name, email: customer.email, contact: customer.phone },
         theme: { color: '#1556C9' },
         modal: { ondismiss: () => setBusy(false) },

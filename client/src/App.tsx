@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import AnnouncementBar from './components/AnnouncementBar'
 import Navbar from './components/Navbar'
+import TabBar from './components/TabBar'
 import Footer from './components/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
 import { LoadingState } from './components/States'
@@ -22,7 +23,7 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return <ErrorBoundary><Suspense fallback={<LoadingState />}><Routes><Route path="/admin/*" element={<Admin />} /></Routes></Suspense></ErrorBoundary>
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col pb-16 md:pb-0">
       <a href="#main" className="sr-only focus:not-sr-only focus:bg-cyan focus:p-2 focus:text-ink">Skip to content</a>
       <AnnouncementBar />
       <Navbar />
@@ -47,6 +48,7 @@ export default function App() {
         </ErrorBoundary>
       </main>
       <Footer />
+      <TabBar />
     </div>
   )
 }

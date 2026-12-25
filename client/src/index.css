@@ -23,3 +23,5 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
   .bill { break-after: page; }
   .bill:last-child { break-after: auto; }
 }
+.btn:active, .btn-primary:active { transform: scale(0.98); }
+input, select, textarea { font-size: 16px; }

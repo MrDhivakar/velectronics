@@ -19,7 +19,7 @@ export default function Footer() {
         ))}
         <div className="text-sm"><h2 className="font-semibold text-white">Contact</h2><div className="mt-3"><ContactDetails /></div></div>
       </div>
-      <p className="wrap border-t border-slate-800 py-5 text-xs text-slate-400">© {new Date().getFullYear()} V-ELECTRO. All rights reserved.</p>
+      <p className="wrap border-t border-slate-800 py-5 text-xs text-slate-400">© {new Date().getFullYear()} V Electronics. All rights reserved.</p>
     </footer>
   )
 }

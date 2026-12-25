@@ -42,7 +42,7 @@ export default function Enquiries() {
               <span className="block text-xs text-slate-500">{new Date(e.createdAt).toLocaleString('en-IN')}</span>
             </summary>
             <div className="mt-3 space-y-3 text-sm break-words">
-              <p><a className="text-blue underline" href={`mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent(`V-ELECTRO quotation ${e.ref}`)}`}>{e.email}</a> · <a className="text-blue underline" href={`tel:${e.phone}`}>{e.phone}</a>{e.company && ` · ${e.company}`}</p>
+              <p><a className="text-blue underline" href={`mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent(`V Electronics quotation ${e.ref}`)}`}>{e.email}</a> · <a className="text-blue underline" href={`tel:${e.phone}`}>{e.phone}</a>{e.company && ` · ${e.company}`}</p>
               {e.message && <p className="whitespace-pre-line">{e.message}</p>}
               <div className="max-h-80 overflow-auto">
                 <table className="w-full text-left"><thead><tr className="border-b text-slate-500"><th className="py-1">MPN</th><th>Qty</th><th>Note</th></tr></thead>

@@ -25,7 +25,7 @@ export default function Home() {
       </Section>
       <Section title="Featured manufacturers" to="/brands" linkLabel="All manufacturers"><BrandSection /></Section>
       <div className="wrap grid gap-4 py-6 lg:grid-cols-2"><BulkQuoteSection /><BOMSection /></div>
-      <Section title="Why choose V-ELECTRO"><TrustSection /></Section>
+      <Section title="Why choose V Electronics"><TrustSection /></Section>
       <Newsletter />
     </>
   )
