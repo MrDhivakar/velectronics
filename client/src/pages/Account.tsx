@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { LogOut } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import GoogleButton from '../components/GoogleButton'
 import Profile, { type Saved } from '../components/Profile'
@@ -37,7 +38,7 @@ export default function Account() {
     <div className="wrap !max-w-2xl space-y-4 py-8">
       <h1 className="text-2xl font-bold">{u.name}</h1>
       <p className="text-sm">{u.email} · {u.phone}</p>
-      <button className="text-sm font-semibold text-red-700" onClick={async () => { await api('/account/logout', 'POST'); me.reload() }}>Sign out</button>
+      <button className="btn w-full border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 sm:w-auto" onClick={async () => { await api('/account/logout', 'POST'); me.reload() }}><LogOut size={18} /> Log out</button>
       <p role="status" className="text-sm font-medium">{msg}</p>
       {u.role === 'admin' && <Link to="/admin" className="btn btn-primary">Open admin panel</Link>}
       <Profile me={u} done={(m) => { setMsg(m); if (m === 'Saved.') me.reload() }} />

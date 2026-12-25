@@ -17,5 +17,6 @@ export default function GoogleButton({ onDone, onError }: { onDone: () => void; 
     const s = Object.assign(document.createElement('script'), { src: 'https://accounts.google.com/gsi/client', async: true, onload: draw })
     document.body.append(s)
   }, [id])
-  return id ? <div ref={box} className="flex justify-center" /> : null
+  if (id) return <div ref={box} className="flex min-h-11 justify-center" />
+  return <button type="button" className="btn w-full border border-slate-300 bg-white" onClick={() => onError('Google sign-in is not set up yet. Use email and password.')}><span aria-hidden="true" className="font-bold text-blue">G</span> Continue with Google</button>
 }

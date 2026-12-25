@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
-import AnnouncementBar from './components/AnnouncementBar'
 import Navbar from './components/Navbar'
 import TabBar from './components/TabBar'
 import Footer from './components/Footer'
@@ -26,7 +25,6 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col pb-16 md:pb-0">
       <a href="#main" className="sr-only focus:not-sr-only focus:bg-cyan focus:p-2 focus:text-ink">Skip to content</a>
-      <AnnouncementBar />
       <Navbar />
       <main id="main" className="flex-1">
         <ErrorBoundary key={pathname}>
