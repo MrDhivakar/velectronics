@@ -2,7 +2,7 @@ import { NavLink } from 'react-router'
 import { Home, LayoutGrid, PackageSearch, ShoppingCart } from 'lucide-react'
 import { useCart } from '../lib/cart'
 
-const tabs = [['/', 'Home', Home], ['/categories', 'Categories', LayoutGrid], ['/cart', 'Cart', ShoppingCart], ['/track', 'My order', PackageSearch]] as const
+const tabs = [['/', 'Home', Home], ['/categories', 'Categories', LayoutGrid], ['/cart', 'Cart', ShoppingCart], ['/account', 'Account', PackageSearch]] as const
 /** App-style bottom navigation for phones. */
 export default function TabBar() {
   const { count } = useCart()

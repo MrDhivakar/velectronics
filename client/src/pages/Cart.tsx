@@ -22,6 +22,7 @@ export default function Cart() {
   usePageMeta('Cart and checkout')
   const cart = useCart()
   const config = useApi<{ enabled: boolean; testMode: boolean; shippingFee: number }>('/checkout/config')
+  const me = useApi<{ email: string }>('/account/me')
   const [products, setProducts] = useState<Record<string, Product | null>>({})
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -121,7 +122,8 @@ export default function Cart() {
         </div>
         <label className="flex gap-2 text-sm"><input type="checkbox" required className="mt-1" /><span>I understand a paid order cannot be cancelled or returned, except for wrong, damaged or defective items. <Link to="/policies/returns" target="_blank" className="text-blue underline">Policy</Link></span></label>
         <p role="alert" className="text-sm font-medium text-red-700">{error || (unavailable.length ? 'Remove unavailable items to continue.' : '')}</p>
-        <button disabled={busy || !config.data?.enabled || unavailable.length > 0} className="btn btn-primary w-full disabled:opacity-50">{config.data?.enabled ? (busy ? 'Please wait…' : `Pay ${price(subtotal + shipping)}`) : 'Online payment not available yet'}</button>
+        <button disabled={!me.data || busy || !config.data?.enabled || unavailable.length > 0} className="btn btn-primary w-full disabled:opacity-50">{config.data?.enabled ? (busy ? 'Please wait…' : `Pay ${price(subtotal + shipping)}`) : 'Online payment not available yet'}</button>
+        {!me.loading && !me.data && <Link to="/account?next=cart" className="btn btn-primary w-full">Sign in or register to order</Link>}
         <p className="text-xs text-slate-500">Payments are processed by Razorpay. We never see your card or UPI details.</p>
       </form>
     </div>

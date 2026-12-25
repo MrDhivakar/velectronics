@@ -17,4 +17,4 @@ export const categories: Category[] = [
 export type Stock = 'in' | 'low' | 'out'
 export interface Product { slug: string; name: string; manufacturer: string; mpn: string; sku: string; price: number; stock: Stock; category: string; description: string; image: string; isSample: boolean }
 export interface ProductList<T = Product> { items: T[]; total: number; page: number; pages: number }
-export const imageFor = (p: { image: string; category: string }) => p.image || `/images/${categories.find((c) => c.slug === p.category)?.art ?? 'ic'}.svg`
+export const imageFor = (p: { image: string; category: string }) => p.image || '/images/no-photo.svg'

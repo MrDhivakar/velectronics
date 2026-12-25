@@ -26,6 +26,7 @@ export default function Navbar() {
         <Logo />
         <div className="hidden flex-1 md:block"><SearchBar /></div>
         <div className="ml-auto flex items-center gap-1">
+          <Link to="/account" className="hidden p-2 text-sm font-semibold md:block">Account</Link>
           <Link to="/cart" className="relative p-2" aria-label={`Cart, ${count} items`}>
             <ShoppingCart size={22} />
             {count > 0 && <span className="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-cyan px-1 text-[11px] font-bold text-ink">{count}</span>}
