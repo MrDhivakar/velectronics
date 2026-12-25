@@ -12,7 +12,6 @@
     "build": "npm run build -w client && npm run build -w server",
     "preview": "npm run preview -w client",
     "seed": "npm run seed -w server --",
-    "create-admin": "npm run create-admin -w server",
     "start": "npm run start -w server"
   }
 }

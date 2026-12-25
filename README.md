@@ -6,7 +6,7 @@ BUILD • CONNECT • INNOVATE. Electronics components store.
 2. Create a free MongoDB Atlas cluster, add a database user, allow your IP address.
 3. Copy `server/.env.example` to `server/.env` and fill in every line. Never share or commit this file.
 4. `npm run seed` (categories and brands). Add demo products with `npm run seed -- --samples`.
-5. `npm run create-admin`, then delete the ADMIN_PASSWORD value from `.env`.
+5. Register on the site, then in MongoDB set that user's `role` to `admin` (collection `users`).
 
 ## Develop (two terminals)
     npm run dev:server   # API on :5000
